@@ -3,10 +3,10 @@ import express from "express";
 const app = express();
 const PORT = 5001;
 
-// Middleware
+
 app.use(express.json());
 
-// In-memory array for event bookings
+
 let bookings = [
   {
     id: 1,
@@ -22,12 +22,12 @@ let bookings = [
   },
 ];
 
-// 1️⃣ GET – View all bookings
+
 app.get("/api/bookings", (req, res) => {
   res.status(200).json(bookings);
 });
 
-// 2️⃣ POST – Register for the event
+
 app.post("/api/bookings", (req, res) => {
   const { name, email, event } = req.body;
 
@@ -50,7 +50,7 @@ app.post("/api/bookings", (req, res) => {
   });
 });
 
-// 3️⃣ GET – View specific booking by ID
+
 app.get("/api/bookings/:id", (req, res) => {
   const id = parseInt(req.params.id);
   const booking = bookings.find(b => b.id === id);
@@ -62,7 +62,7 @@ app.get("/api/bookings/:id", (req, res) => {
   res.status(200).json(booking);
 });
 
-// 4️⃣ PUT – Update participant details
+
 app.put("/api/bookings/:id", (req, res) => {
   const id = parseInt(req.params.id);
   const index = bookings.findIndex(b => b.id === id);
@@ -86,7 +86,7 @@ app.put("/api/bookings/:id", (req, res) => {
   });
 });
 
-// 5️⃣ DELETE – Cancel (delete) a booking
+
 app.delete("/api/bookings/:id", (req, res) => {
   const id = parseInt(req.params.id);
   const index = bookings.findIndex(b => b.id === id);
@@ -99,7 +99,7 @@ app.delete("/api/bookings/:id", (req, res) => {
   res.status(200).json({ message: "Booking cancelled successfully" });
 });
 
-// Start server
+
 app.listen(PORT, () => {
   console.log(`🚀 Synergia Event Booking API running on port ${PORT}`);
 });
